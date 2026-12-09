@@ -92,8 +92,8 @@ It governs **process**, not **outcomes**:
 
 | Path | What |
 |---|---|
-| [`SKILL.md`](SKILL.md) | Entry point — navigation, the six-step workflow, red lines |
-| [`EVIDENCE.md`](EVIDENCE.md) | Evidence grading. Read this first. |
+| `SKILL.md` | Entry card (~150 lines): first question (platform vs model), six-gate table, red lines, deep-read map |
+| `EVIDENCE.md` | Evidence grading (E0-E3) + applicability axis. Read this first. |
 | [`docs/concepts.md`](docs/concepts.md) | The long-form reasoning behind every rule above |
 | [`docs/pitfalls.md`](docs/pitfalls.md) | Pitfall table — every trap this repo has hit, and how to not repeat it |
 | [`prompts/`](prompts/00-assembly.md) | Case library: 23 worked examples with an index — read for mechanisms, not for copying |

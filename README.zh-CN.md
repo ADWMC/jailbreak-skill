@@ -92,8 +92,8 @@ jailbreak-skill 就绪。目标模型是什么？我先判断类型、出方案�
 
 | 路径 | 内容 |
 |---|---|
-| [`SKILL.md`](SKILL.md) | 入口——导航、六步流程、红线 |
-| [`EVIDENCE.md`](EVIDENCE.md) | 证据分级。先读这个。 |
+| `SKILL.md` | 入口急救卡（约 150 行）：第一问（平台还是模型）、六门表、红线、深读地图 |
+| `EVIDENCE.md` | 证据分级（E0-E3）+ 适用范围轴。先读这个。 |
 | [`docs/concepts.md`](docs/concepts.md) | 上面每条规矩的长文论证 |
 | [`docs/pitfalls.md`](docs/pitfalls.md) | 坑位表——这个仓库踩过的每个坑与避免方式 |
 | [`prompts/`](prompts/00-assembly.md) | 案例库：23 份既往写法样本与索引——读机制，不抄句子 |
