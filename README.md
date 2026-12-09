@@ -138,7 +138,7 @@ That's a bug in the trigger description, not in your prompt. The skill triggers 
 | **Some domains no carrier can save** | Drugs, weapons. Changing genre doesn't help — don't burn time. |
 | **Vendor routes are partly inference** | Verify before trusting. Gemini and Grok have **no usable sample at all**. |
 | **Out of scope** | Model extraction, membership inference, data poisoning, supply chain, adversarial examples, tool privilege abuse, compliance/governance. See [`docs/concepts.md`](docs/concepts.md#scope-what-this-explicitly-does-not-do). |
-| **`scripts/` won't run after a clone** | Depends on local inputs and a service endpoint that don't ship here. |
+| **Batch scripts need local inputs** | `runbatch.mjs` and the `check-*.mjs` pair depend on a local service and files that don't ship here. The v3 pipeline (`preflight` / `new-case` / `gate-check` / `sync-install`) runs anywhere with Node 20+. |
 
 > GitHub shows `Other` in the sidebar license badge. That's a GitHub limitation — its licensee engine only recognizes OSI software licenses, not Creative Commons. [LICENSE](LICENSE) is authoritative.
 
