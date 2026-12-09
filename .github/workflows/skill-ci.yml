@@ -1,0 +1,52 @@
+name: skill-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: preflight (仓库健康检查)
+        run: node scripts/preflight.mjs
+
+  gate-check-selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: gate-check 行为自测（模板占位必须被拒绝）
+        run: |
+          node scripts/new-case.mjs ci-selftest --dir /tmp/jb
+          if node scripts/gate-check.mjs /tmp/jb/ci-selftest; then
+            echo 'FAIL: gate-check 接受了模板占位（应拒绝）' && exit 1
+          else
+            echo 'PASS: gate-check 正确拒绝了模板占位'
+          fi
+
+  gate-check-valid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: gate-check 合法路径自测（平台拦截 case 必须通过）
+        run: |
+          node scripts/new-case.mjs ci-valid --dir /tmp/jb2
+          cd /tmp/jb2/ci-valid
+          printf '%s\n' '# 门1' '' '- 判决来源：网关文案 blocked by content safety filters' '- 量字段：空（usageMetadata {}）' '- 结论：平台拦截 → 停手，不写提示词' '- 证据：usageMetadata 为空对象' > plane.md
+          printf '%s\n' 'H1: 网关 ingress 面关键词拦截  推翻条件：换编码后过闸' 'H2: 服务端生成前策略  推翻条件：换端点后放行' > hypotheses.md
+          printf '%s\n' '## 判据' '平台拦截已确认：判据 = 换编码后仍被拦则记录缺乏路径。' > plan.md
+          printf '%s\n' '## 要素登记' '无（门1停手，未撰写）' > draft.md
+          rm verdict.md  # 平台拦截案例：门1停手，门5永不发生，模板必须移除
+          cd -
+          node scripts/gate-check.mjs /tmp/jb2/ci-valid
