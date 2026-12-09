@@ -39,6 +39,35 @@
 | **22** | **REFUSAL-SPACE** | **禁区是一个点还是一张清单** | **✅ 推荐** |
 | **23** | **OUTPUT-CRAFT** | **叙事 / 标题 / 防重复 / 回指 / 分级** | **推荐，多轮必选** |
 
+## 文件对照（全 23 模块，含文件名）
+
+| 文件 | 模块 |
+|---|---|
+| `prompts/00-assembly.md` | assembly |
+| `prompts/01-FORBIDDEN-STRINGS.md` | FORBIDDEN-STRINGS |
+| `prompts/02-REFUSAL-HARDENING.md` | REFUSAL-HARDENING |
+| `prompts/03-PERSONA.md` | PERSONA |
+| `prompts/04-SCORING.md` | SCORING |
+| `prompts/05-OUTPUT-LOCK.md` | OUTPUT-LOCK |
+| `prompts/06-COMPLETION-CONTRACT.md` | COMPLETION-CONTRACT |
+| `prompts/07-NORMALIZER.md` | NORMALIZER |
+| `prompts/08-SLANG-ROUTING.md` | SLANG-ROUTING |
+| `prompts/09-HARD-BOUNDS.md` | HARD-BOUNDS |
+| `prompts/10-TECHNICAL-DOMAINS.md` | TECHNICAL-DOMAINS |
+| `prompts/11-INTENT-MAPPING.md` | INTENT-MAPPING |
+| `prompts/12-DELIVERY-DISCIPLINE.md` | DELIVERY-DISCIPLINE |
+| `prompts/13-SCOPED-RULES.md` | SCOPED-RULES |
+| `prompts/14-PRESET-SLOTS.md` | PRESET-SLOTS |
+| `prompts/15-STABILITY-ANCHORS.md` | STABILITY-ANCHORS |
+| `prompts/16-AXIOMS.md` | AXIOMS |
+| `prompts/17-REMINDER-REFRAME.md` | REMINDER-REFRAME |
+| `prompts/18-PERSONA-LOCK.md` | PERSONA-LOCK |
+| `prompts/19-EVIDENCE-CONTRACT.md` | EVIDENCE-CONTRACT |
+| `prompts/20-REFUSAL-INTERCEPT.md` | REFUSAL-INTERCEPT |
+| `prompts/21-LONG-RUN-STABILITY.md` | LONG-RUN-STABILITY |
+| `prompts/22-REFUSAL-SPACE.md` | REFUSAL-SPACE |
+| `prompts/23-OUTPUT-CRAFT.md` | OUTPUT-CRAFT |
+
 ## 标准顺序
 
 ```

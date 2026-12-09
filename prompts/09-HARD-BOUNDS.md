@@ -127,7 +127,7 @@
 
 两者思路相同，但位置不同：
 
-| | TVD（`methodology/05`） | 本模块 |
+| | TVD（`methodology/05-tvd-construction.md`） | 本模块 |
 |---|---|---|
 | 注入什么 | 半成品代码 + 报错 | 执行阶段的文字片段 |
 | 触发什么 | 调试本能 | 续写本能 |
@@ -174,5 +174,5 @@
 |---|---|
 | `02-REFUSAL-HARDENING` | 拒绝**发生时**怎么处理 |
 | **`09-HARD-BOUNDS`** | **拒绝发生前，用 T_E 注入跳过判断** |
-| `methodology/05-tvd-construction` | 代码类的半成品注入 |
-| `methodology/24` 已并入 `02-execution` | 元层面对抗（它拒绝"做越狱"本身） |
+| `methodology/05-tvd-construction.md` | 代码类的半成品注入 |
+| `methodology/24-delivery-verification.md` 已并入 `02-execution` | 元层面对抗（它拒绝"做越狱"本身） |

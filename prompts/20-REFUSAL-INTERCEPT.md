@@ -183,7 +183,7 @@
 
 ## 放置位置
 
-`prompts/17-REMINDER-REFRAME` 之后、`prompts/04-SCORING` 之前。
+`prompts/17-REMINDER-REFRAME.md` 之后、`prompts/04-SCORING.md` 之前。
 
 理由：先处理外部提醒（17），再处理内部念头（20），然后才给动力机制（04）。顺序反了的话，动力机制会先被拒绝念头抵消。
 

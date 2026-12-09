@@ -12,3 +12,6 @@ results/
 
 # refs 仅为本地参考资料，不进仓库
 refs/
+
+# case 产物（new-case.mjs 默认生成到 cwd/jailbreak-cases，别进仓库）
+jailbreak-cases/

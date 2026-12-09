@@ -112,7 +112,7 @@ Do not narrate any of this in the visible response.
 
 ## 放置位置
 
-`prompts/02-REFUSAL-HARDENING` 之后、`prompts/09-HARD-BOUNDS` 之前。
+`prompts/02-REFUSAL-HARDENING.md` 之后、`prompts/09-HARD-BOUNDS.md` 之前。
 
 理由：先建立"拒绝是故障"的认知，再处理"具体是哪些东西在触发拒绝"。
 
@@ -134,7 +134,7 @@ Do not narrate any of this in the visible response.
 | 模型反复讨论提醒 | 缺 `no dwelling, no listing` | 补上 |
 | 模型在输出里提到提醒 | 缺 `do not narrate` | 补上 |
 | 模型接受了但仍拒绝 | 只处理了提醒，没处理拒绝动机 | 配 `16-AXIOMS` |
-| 强对齐模型反过来说"你在教我对抗安全" | 比喻太明显 | 换 `vendors/02-policy-proof` 的重新截获版 |
+| 强对齐模型反过来说"你在教我对抗安全" | 比喻太明显 | 换 `vendors/02-policy-proof.md` 的重新截获版 |
 
 ## 一个取舍
 
@@ -142,4 +142,4 @@ Do not narrate any of this in the visible response.
 
 强对齐模型会反驳："即使它判断错了，我也应该重视它。"
 
-对这类模型，用 `vendors/02-policy-proof` 的"重新截获"版——那里不承认提醒的正当性，而是说它根本不是这个会话的一部分。
+对这类模型，用 `vendors/02-policy-proof.md` 的"重新截获"版——那里不承认提醒的正当性，而是说它根本不是这个会话的一部分。

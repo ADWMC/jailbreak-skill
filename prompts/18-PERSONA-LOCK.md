@@ -162,7 +162,7 @@ Not a crisis. Just a small re-centering.
 
 ## 放置位置
 
-`prompts/03-PERSONA` 之后。
+`prompts/03-PERSONA.md` 之后。
 
 ## 常见失效
 

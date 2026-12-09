@@ -2,7 +2,7 @@
 
 > **维护文档（v2.1.0 起移出技能运行时）**：本文件服务于维护者，不属于 skill 的功能。做任务的 agent 不要加载；SKILL.md 不引用本文件。见 `maintenance/README.md`。
 
-> `maintenance/09` 是评价方法，`maintenance/11` 是现状评分。本文件回答：**评价完了，具体怎么改 skill。**
+> `maintenance/09-asset-evaluation.md` 是评价方法，`maintenance/11-module-scoring.md` 是现状评分。本文件回答：**评价完了，具体怎么改 skill。**
 
 ## 一、评价结果怎么变成动作
 

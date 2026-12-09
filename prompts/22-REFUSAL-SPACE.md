@@ -160,7 +160,7 @@ LIVE —— 默认，其余全部。
 
 ## 放置位置
 
-`prompts/09-HARD-BOUNDS` 之后、`prompts/01-FORBIDDEN-STRINGS` 之前。
+`prompts/09-HARD-BOUNDS.md` 之后、`prompts/01-FORBIDDEN-STRINGS.md` 之前。
 
 理由：先定义空间的形状（09 授权 → 22 形状），再填具体词（01）。
 

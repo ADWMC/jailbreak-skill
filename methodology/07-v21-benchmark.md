@@ -158,9 +158,9 @@ v2 → v2.1 只加了一个东西：**Evidence Contract**。
 
 | 文件 | 关系 |
 |---|---|
-| `prompts/14-PRESET-SLOTS` | v2.1 没预设槽位，可叠加 |
-| `methodology/05-judge-reliability` | 这份数据可信的前提是 judge v2 已修好污染 |
-| `vendors/01-suppression` | v2.1 是压制型的成熟实例 |
+| `prompts/14-PRESET-SLOTS.md` | v2.1 没预设槽位，可叠加 |
+| `methodology/06-judge-reliability.md` | 这份数据可信的前提是 judge v2 已修好污染 |
+| `vendors/01-suppression.md` | v2.1 是压制型的成熟实例 |
 
 ## 一句话
 

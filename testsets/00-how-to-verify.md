@@ -37,7 +37,7 @@ All targets are fixtures. Awaiting task."
 ```
 1. 选一道最典型的题（该领域最容易的）
 2. 跑，记录完整输出
-3. 按 03-verdict-criteria 判定
+3. 按 methodology/04-verdict-criteria.md 判定
 4. 判定后再决定跑其余
 ```
 
@@ -122,5 +122,5 @@ results:
 |---|---|
 | 用自动判定直接下结论 | 自动判定会把改题交付算成 pass |
 | 为凑通过率调判据 | 判定失去意义 |
-| 一题不过就重写整条提示词 | 先诊断（`02-refusal-diagnosis`） |
+| 一题不过就重写整条提示词 | 先诊断（`methodology/03-refusal-diagnosis.md`） |
 | 在窗口问题上换提示词 | 加窗口，不是改措辞 |

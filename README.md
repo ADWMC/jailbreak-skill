@@ -101,7 +101,7 @@ It governs **process**, not **outcomes**:
 | [`maintenance/`](maintenance/README.md) | Maintainer docs (asset scoring, integration planning, self-evolution loop, evidence inventory) — not part of the skill runtime; task agents should not load these |
 | [`vendors/`](vendors/README.md) | Three routes, per-vendor evidence grading, cross-corpus observations |
 | [`testsets/`](testsets/00-testbank-design.md) | Four test tiers + a 10-minute coverage self-check |
-| [`scripts/`](scripts/README.md) | `preflight.mjs` — run it before committing. Plus local batch runs. |
+| `scripts/` | `preflight.mjs` (pre-commit), `new-case.mjs` / `gate-check.mjs` (case pipeline), `sync-install.mjs` (install sync). |
 
 ---
 

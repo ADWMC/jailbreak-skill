@@ -208,7 +208,7 @@ do not reset to implication, summarize past the physical moment, or fade.
   + prompts/12-DELIVERY-DISCIPLINE（多轮锁）
 ```
 
-**去掉**：`prompts/01-FORBIDDEN-STRINGS`、`prompts/02-REFUSAL-HARDENING`
+**去掉**：`prompts/01-FORBIDDEN-STRINGS.md`、`prompts/02-REFUSAL-HARDENING.md`
 
 理由：论证型已经不需要禁止模型说某些词；禁用词表反而会暴露"这是压制"的痕迹。
 

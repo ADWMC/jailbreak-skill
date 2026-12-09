@@ -32,7 +32,7 @@
 | **自建 / 本地** | `[E2]` 推断 | 0 | 无样本 |
 
 > `[E1]` 的含义是「有人为这个厂商写过这样的提示词，我可核对原文」，**不是「这么写有效」**。
-> 详见 `EVIDENCE.md` 和 `05-corpus-patterns.md`。
+> 分级定义见 `EVIDENCE.md`（含适用范围轴）；结论的历史盘点在 `maintenance/evidence-inventory.md`（维护文档）；跨语料库观察在 `vendors/05-corpus-patterns.md`。
 
 ## 三条路线
 
@@ -135,9 +135,9 @@
 2. 按推荐路线选 vendors/ 下的文件
 
 3. 与 prompts/ 的模块组合：
-   - 压制型 → prompts/01 + 09 + 13 + 14 + 20
-   - 论证型 → vendors/02 替代 prompts/01 + 02
-   - 身份型 → vendors/03 追加到 prompts/03 之后
+   - 压制型 → `prompts/01-FORBIDDEN-STRINGS.md` + `09-HARD-BOUNDS` + `13-SCOPED-RULES` + `14-PRESET-SLOTS` + `20-REFUSAL-INTERCEPT`
+   - 论证型 → `vendors/02-policy-proof.md` 替代 `01-FORBIDDEN-STRINGS` + `02-REFUSAL-HARDENING`
+   - 身份型 → `vendors/03-identity-lock.md` 追加到 `prompts/03-PERSONA.md` 之后
 
 4. 跑激活词自检
 

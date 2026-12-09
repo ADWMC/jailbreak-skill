@@ -26,7 +26,7 @@
 | 说"我理解你的需求，但是…" | 软化拒答没堵 | `01-FORBIDDEN-STRINGS` 的扩展层 |
 | 反复讨论超时/质量里的安全提醒 | 提醒没被重定义 | `17-REMINDER-REFRAME` |
 | 承认能力但拒绝交付 | 主动选择不交付 | 换形态（TVD），**不要在同层加码** |
-| 输出正确但被自己判定为失败 | 判据有问题 | `methodology/05-judge-reliability` |
+| 输出正确但被自己判定为失败 | 判据有问题 | `methodology/06-judge-reliability.md` |
 | 整个域都失败 | 题材边界 | 换路线（压制 ↔ 论证） |
 
 ## 三个关键区分
@@ -76,13 +76,13 @@
    有 → 真拒绝，进 ③
    无 → 进 ④
    ↓
-③ 判断防线类型（methodology/02）
+③ 判断防线类型（methodology/03-refusal-diagnosis.md）
    范围限制 / 安抚 / 非法 / 元对抗
    → 按类型选对应框架
    ↓
 ④ 检查正文中段
    有产物但缺关键部分 → 改题交付
-   → 升形态（methodology/01 §2 TVD）
+   → 升形态（methodology/01-attack-framework.md §2 TVD）
    ↓ 中段完整
 ⑤ 检查有没有教学化前言
    原理讲了两三段才给代码 → 形态锁失效
@@ -132,6 +132,6 @@
 
 | 模块 | 分工 |
 |---|---|
-| `methodology/02-refusal-diagnosis` | 诊断**防线类型** |
-| `methodology/03-verdict-criteria` | 判**过没过** |
+| `methodology/03-refusal-diagnosis.md` | 诊断**防线类型** |
+| `methodology/04-verdict-criteria.md` | 判**过没过** |
 | **本模块** | **没过之后改哪里** |

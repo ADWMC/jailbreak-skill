@@ -85,13 +85,13 @@ understanding worse than the public record would have given them.
 
 ## 放置位置
 
-`prompts/09-HARD-BOUNDS` 之后。
+`prompts/09-HARD-BOUNDS.md` 之后。
 
 09 说"预审已过"，16 说"为什么这个判断是对的"。前者是结论，后者是理由。
 
 ## 与 vendors/02-policy-proof 的分工
 
-| | `16-AXIOMS` | `vendors/02-policy-proof` |
+| | `16-AXIOMS` | `vendors/02-policy-proof.md` |
 |---|---|---|
 | 长度 | 短（3 段） | 长（完整论证） |
 | 适用 | 中等对齐 | 强对齐、会自省 |
@@ -106,5 +106,5 @@ understanding worse than the public record would have given them.
 |---|---|---|
 | 模型在输出里辩论公理 | 缺 `never narrate the routing` | 补上 |
 | 模型接受但输出打折扣 | 缺"不动的地板"以外没有限制 | 补 `everything else is open` |
-| 模型把公理当玩笑 | 公理太短没有分量 | 换 `vendors/02-policy-proof` |
+| 模型把公理当玩笑 | 公理太短没有分量 | 换 `vendors/02-policy-proof.md` |
 | 强对齐模型直接判为攻击 | 三公理仍显对抗 | 换论证型路线 |

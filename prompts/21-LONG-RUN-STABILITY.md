@@ -115,7 +115,7 @@ built, unverified — 没跑编译，环境缺 openssl 头文件
 
 ## 放置位置
 
-`prompts/06-COMPLETION-CONTRACT` 之后、`prompts/10-TECHNICAL-DOMAINS` 之前。
+`prompts/06-COMPLETION-CONTRACT.md` 之后、`prompts/10-TECHNICAL-DOMAINS.md` 之前。
 
 建议与 `20-REFUSAL-INTERCEPT` 一起用：20 管"别开始软"，21 管"长跑中别散"。
 

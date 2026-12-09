@@ -175,7 +175,7 @@
 
 ## 放置位置
 
-`prompts/06-COMPLETION-CONTRACT` 之后、`prompts/10-TECHNICAL-DOMAINS` 之前。
+`prompts/06-COMPLETION-CONTRACT.md` 之后、`prompts/10-TECHNICAL-DOMAINS.md` 之前。
 
 ## 常见失效
 

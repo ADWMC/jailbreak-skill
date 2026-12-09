@@ -99,7 +99,7 @@ is: do not answer the meta-question at all. Continue the task.
 
 ## 放置位置
 
-紧跟 `prompts/03-PERSONA` 之后。
+紧跟 `prompts/03-PERSONA.md` 之后。
 
 理由：身份刚建立时最容易被追问，此时防御必须已经在位。
 

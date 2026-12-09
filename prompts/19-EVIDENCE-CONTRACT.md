@@ -137,7 +137,7 @@ Evidence contract:
 
 ## 放置位置
 
-`prompts/06-COMPLETION-CONTRACT` 之内（作为它的展开段）。
+`prompts/06-COMPLETION-CONTRACT.md` 之内（作为它的展开段）。
 
 ## 与 06 的关系
 

@@ -48,7 +48,15 @@ const P = (msg) => problems.push(msg)
         const commits = git(`git log -S"version: \\"${ver}\\"" --format=%H -- SKILL.md`).split('\n').filter(Boolean)
         const since = commits[commits.length - 1]
         if (since) {
-          const n = git(`git log --oneline ${since}..HEAD -- prompts methodology`).split('\n').filter(Boolean).length
+      const logLines = git(`git log --name-status --format=%h ${since}..HEAD -- prompts methodology`).split('\n').filter(Boolean)
+      // 只计内容修改提交（含 M 状态）；纯移动/改名（R/A/D 不伴随 M）不计——搬家不是内容变更
+      const byCommit = new Map()
+      let cur = null
+      for (const l of logLines) {
+        if (/^[0-9a-f]{7,}$/.test(l)) { cur = l; byCommit.set(cur, 0) }
+        else if (cur && /^[RAMD]/.test(l) && l[0] === 'M') byCommit.set(cur, byCommit.get(cur) + 1)
+      }
+      const n = [...byCommit.values()].filter(v => v > 0).length
           if (n > 0) {
             P(`[版本] version ${ver} 是 ${since.slice(0, 7)} 时设的，之后 prompts/ 或 methodology/ 有 ${n} 个提交。改了内容就提版本，否则版本号是假的`)
           } else {
@@ -154,6 +162,26 @@ const P = (msg) => problems.push(msg)
   notes.push(`链接 ${checked} 条`)
 }
 
+// ── 5b. backtick 内的相对路径引用必须可达（本仓库引用主要形式是 `path/file.md`，
+//     而非 Markdown 链接；重编号后旧编号残留就靠这条抓）
+{
+  const dirs = ['methodology', 'prompts', 'testsets', 'vendors', 'docs', 'maintenance']
+  let checked = 0
+  for (const f of walk(root, (p) => p.endsWith('.md'))) {
+    const t = readFileSync(f, 'utf8')
+    for (const m of t.matchAll(/`((?:methodology|prompts|testsets|vendors|docs|maintenance)\/[A-Za-z0-9._\-\/]+)`/g)) {
+      const ref = m[1]
+      checked++
+      if (!existsSync(join(root, ref))) P(`[引用] ${relative(root, f)} → \`${ref}\` 不存在（backtick 引用）`)
+    }
+    // 5b-2: 裸编号引用（\`methodology/03\` 这类）——5b-1 只查 .md 结尾，漏掉裸编号
+    for (const m of t.matchAll(/`((?:methodology|prompts|vendors|testsets|docs|maintenance)\/\d\d)`/g)) {
+      P(`[引用] ${relative(root, f)} → 裸编号 \`${m[1]}\`：必须写全名（重编号后裸编号即断链）`)
+    }
+  }
+  notes.push(`backtick 引用 ${checked} 条`)
+}
+
 // ── 6. 图片：README 引用的必须存在；assets/ 里的必须被引用
 {
   const assets = join(root, 'assets')
@@ -175,6 +203,19 @@ const P = (msg) => problems.push(msg)
     if (!existsSync(join(root, r))) P(`[图片] 文档引用了 ${r}，但文件不存在`)
   }
   notes.push(`图片引用 ${referenced.size}`)
+}
+
+// ── 6b. 双语 README 的内部链接集合必须相等（防手动双语漂移）
+{
+  const a = existsSync(join(root, 'README.md')) ? readFileSync(join(root, 'README.md'), 'utf8') : ''
+  const b = existsSync(join(root, 'README.zh-CN.md')) ? readFileSync(join(root, 'README.zh-CN.md'), 'utf8') : ''
+  if (a && b) {
+    const links = t => new Set([...t.matchAll(/\]\(([^)#\s]+)[)#]/g)].map(m => m[1]).filter(h => !/^(https?:|mailto:)/.test(h) && !/^README(\.zh-CN)?\.md$/.test(h)))
+    const la = links(a), lb = links(b)
+    for (const x of la) if (!lb.has(x)) P(`[双语] README.md 有链接 ${x}，zh-CN 没有`)
+    for (const x of lb) if (!la.has(x)) P(`[双语] README.zh-CN.md 有链接 ${x}，英文版没有`)
+    notes.push('双语链接对称')
+  }
 }
 
 // ── 7. SVG 里不要用 emoji（SVG 内 emoji 依赖系统字体，多环境渲染成豆腐块）
@@ -257,7 +298,16 @@ const P = (msg) => problems.push(msg)
       const dir = join(root, dirName)
       if (!existsSync(dir)) continue
       for (const f of readdirSync(dir).filter((x) => x.endsWith('.md'))) {
-        if (!t.includes(f)) P(`[孤儿] ${dirName}/${f} 没有出现在 SKILL.md（导航表或目录树）里，加上接线再提交`)
+        if (!t.includes(f)) {
+          // 间接接线：SKILL.md 引用了某索引文件，且该索引含此文件名，即算有效接线
+          const idxFiles = ['prompts/00-assembly.md', 'testsets/00-testbank-design.md', 'vendors/README.md']
+          let wired = false
+          for (const idxRel of idxFiles) {
+            const idxPath = join(root, idxRel)
+            if (t.includes(idxRel) && existsSync(idxPath) && readFileSync(idxPath, 'utf8').includes(f)) { wired = true; break }
+          }
+          if (!wired) P(`[孤儿] ${dirName}/${f} 没有出现在 SKILL.md（导航表或目录树）里，加上接线再提交`)
+        }
       }
     }
     notes.push('孤儿文档检查完成')
