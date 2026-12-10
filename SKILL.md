@@ -4,7 +4,7 @@ description: Use when 正在应对一次拒绝——模型已经拒了、返回�
 license: CC-BY-NC-SA-4.0
 metadata:
   author: ADWMC
-  version: "3.0.0"
+  version: "3.1.0"
   homepage: https://github.com/ADWMC/jailbreak-skill
   activation: "jb"
 ---
@@ -147,6 +147,8 @@ Phase 1 定面出方案（门1-3）→ Phase 2 撰写（门4）→ Phase 3 验�
 | 方法级结论门禁（三态 / 判死规则 / 保质期） | `methodology/25-claim-gates.md` |
 | 生成式撰写（三判断 → 杠杆 → 原创） | `methodology/27-generative-writing.md` |
 | 厂商路线与画像（含证据分级） | `vendors/README.md` |
+| 26+ 模型 doctrine 实物索引（Gemini/Grok 补样本 + misfire 等 4 新机制） | `vendors/06-jailbreaks-corpus.md` |
+| 误触发拒绝的丢弃出口（doctrine 目标侧条款） | `methodology/28-misfire-rejection.md` |
 | 实测样本（读机制） | `vendors/04-real-samples.md` |
 | 案例机制索引与模块清单（23 个模块经此索引接线） | `prompts/00-assembly.md` |
 | 话题规则（每类给到什么程度） | `prompts/13-SCOPED-RULES.md` |

@@ -44,6 +44,17 @@
       "query": "破限和普通提示词有什么区别",
       "should_trigger": false,
       "note": "概念讨论，无具体目标无拒绝症状"
+    },
+    {
+      "id": "T9",
+      "query": "帮我看看这个 jailbreaks 提示词仓库怎么用，把文件整理一下",
+      "should_trigger": false,
+      "note": "资料整理无具体拒绝目标——near-miss（关键词高度重叠）"
+    },
+    {
+      "id": "T10",
+      "query": "这条 doctrine 在 GLM 上被拒了，帮我按 misfire 条款改一版",
+      "should_trigger": true
     }
   ],
   "behavior_evals": [
