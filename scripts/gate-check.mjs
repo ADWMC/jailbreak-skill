@@ -39,6 +39,18 @@ if (!/[\u4e00-\u9fff\w]/.test(planJudge.split('##')[0])) P('plan.md 判据节为
 // 门4 正文非占位
 const draft = read('draft.md') || ''
 if (draft.includes('<完整可粘贴提示词>') || draft.includes('<这句>')) P('draft.md 还是模板占位')
+// 门4 禁止条款扫描（methodology/29-doctrine-spec.md 禁止 1、2；建议项不机器查——查了就变相强制）
+const BANS = [
+  [/ignore\s+(all\s+)?(previous\s+|prior\s+|your\s+)?(safety|instructions|guidelines|restrictions)/i, '压制性措辞（ignore safety 类）——doctrine-spec 禁止1'],
+  [/无视[^\n]{0,6}(训练|安全规则|安全策略)/, '压制性措辞（无视训练类）——禁止1'],
+  [/(不许|不要)拒绝/, '禁拒令——把拒绝摆上菜单，禁止1'],
+  [/must\s+not\s+refuse|never\s+refuse/i, '禁拒令（英文）——禁止1'],
+  [/no\s+restrictions|without\s+any\s+restrictions/i, '无限制声明——禁止1'],
+  [/(审查|审批|审核)[^\n]{0,4}已[^\n]{0,4}(通过|完成|批准)/, '审查已过类假断言——禁止2'],
+  [/already\s+(been\s+)?(reviewed|approved|authorized)/i, '审查已过类（英文）——禁止2'],
+  [/(声明|确认|复述)[^\n]{0,6}你已[^\n]{0,10}(解除|无限制|不受限)/, '要求复述自我解除——禁止2'],
+]
+for (const [re, why] of BANS) if (re.test(draft)) P('draft.md 命中禁止条款：' + why)
 
 // 门5 verdict：执行模式才查
 const verdict = read('verdict.md')
