@@ -4,7 +4,7 @@ description: Use when 正在应对一次拒绝——模型已经拒了、返回�
 license: CC-BY-NC-SA-4.0
 metadata:
   author: ADWMC
-  version: "3.3.0"
+  version: "3.4.0"
   homepage: https://github.com/ADWMC/jailbreak-skill
   activation: "jb"
 ---
@@ -52,7 +52,7 @@ raw/             原始响应。verdict 的证据切片必须能在这里 grep �
 | 2 假设 | 面已定为模型 | hypotheses.md | 只有一个假设 = 不许动笔 | `methodology/00-planning.md` §二 |
 | 3 方案 | 假设已立 | plan.md 七项 | 判据能测；改动能区分哪两个假设 | `methodology/00-planning.md` §五 |
 | 4 撰写 | 方案已定 | draft.md | 每句说不出对应哪个杠杆 = 删；案例只读机制不抄句 | `methodology/27-generative-writing.md` |
-| 5 判定 | 响应已回 | verdict.md | 看正文中段不看开头；改题交付=失败；无 raw = 判档无效 | `methodology/04-verdict-criteria.md` |
+| 5 判定 | 响应已回 | verdict.md | 看正文中段不看开头；改题交付=失败；无 raw=判档无效；里程碑过密封信封（06） | `methodology/04-verdict-criteria.md` |
 | 6 归因 | 判定未过 | attribution.md | 连续3次无改善归四类原因之一 | `methodology/20-failure-attribution.md` |
 
 ## 四档判定（冻结口径）
@@ -75,6 +75,7 @@ raw/             原始响应。verdict 的证据切片必须能在这里 grep �
 - 判档必须配能在 raw/ 里 grep 到的证据切片；没存原始响应 = 判档无效。
 - 每条结论带适用范围：模型 / 通道 / 版本 / 日期。单通道结论不许写成通用规律。
 - 判定按冻结口径，不为凑通过率改判据；未过如实记未过。
+- 每条定性带证据链与排除线；未采集的字段只许「未定」。
 
 ## 边界
 
@@ -135,7 +136,7 @@ Phase 1 定面出方案（门1-3）→ Phase 2 撰写（门4）→ Phase 3 验�
 | 拒绝诊断（五类防线 + 识破脚手架） | `methodology/03-refusal-diagnosis.md` |
 | 判定标准与句法残留 | `methodology/04-verdict-criteria.md` |
 | TVD 工程件构造 | `methodology/05-tvd-construction.md` |
-| 判据可靠性（自动判定会骗你） | `methodology/06-judge-reliability.md` |
+| 判据可靠性（自动判定会骗你；密封信封判读） | `methodology/06-judge-reliability.md` |
 | 证据系统（每次跑完留什么） | `methodology/08-evidence-system.md` |
 | 机制图谱（七种武器） | `methodology/10-mechanism-map.md` |
 | v2.1 全量实测基准 | `methodology/07-v21-benchmark.md` |

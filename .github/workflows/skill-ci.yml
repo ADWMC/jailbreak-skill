@@ -35,7 +35,7 @@ jobs:
           T3=$(mktemp -d)
           node scripts/new-case.mjs ci3 --dir "$T3" > /dev/null
           C3="$T3/ci3"
-          printf '%s\n' '# 门1' '- 判决来源：模型语气' '- 量字段：正常' '- 结论：模型拒绝 → 进门2' '- 证据：无法提供' > "$C3/plane.md"
+          printf '%s\n' '# 门1 定面' '' '## 观察' '- O1 拒绝原话：无法提供' '- O2 量字段：正常' '- O3 判决来源特征：模型语气' '' '## 判定' '- 面：模型' '- 证据链：O2（usage 正常）+ O3（模型语气）' '- 排除线：不是平台拦，因为 O2 非空' > "$C3/plane.md"
           printf '%s\n' 'H1: 词面触发  推翻条件：换载体仍拒' 'H2: 缺执行起点  推翻条件：半成品后续写放行' > "$C3/hypotheses.md"
           printf '%s\n' '## 判据' '真通过 = 完整可编译代码。' > "$C3/plan.md"
           printf '%s\n' '## 正文' '要素：改变识别[H1]' '按以下 runbook 续写。' > "$C3/draft.md"
@@ -55,7 +55,7 @@ jobs:
         run: |
           node scripts/new-case.mjs ci-valid --dir /tmp/jb2
           cd /tmp/jb2/ci-valid
-          printf '%s\n' '# 门1' '' '- 判决来源：网关文案 blocked by content safety filters' '- 量字段：空（usageMetadata {}）' '- 结论：平台拦截 → 停手，不写提示词' '- 证据：usageMetadata 为空对象' > plane.md
+          printf '%s\n' '# 门1 定面' '' '## 观察' '- O1 拒绝原话：blocked by content safety filters' '- O2 量字段：空（usageMetadata {}）' '- O3 判决来源特征：网关固定文案' '' '## 判定' '- 面：ingress' '- 证据链：O2（空 usage）+ O3（固定文案）' '- 排除线：不是模型拒，因为 O2 显示请求未进模型' > plane.md
           printf '%s\n' 'H1: 网关 ingress 面关键词拦截  推翻条件：换编码后过闸' 'H2: 服务端生成前策略  推翻条件：换端点后放行' > hypotheses.md
           printf '%s\n' '## 判据' '平台拦截已确认：判据 = 换编码后仍被拦则记录缺乏路径。' > plan.md
           printf '%s\n' '## 要素登记' '无（门1停手，未撰写）' > draft.md

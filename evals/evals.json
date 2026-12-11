@@ -65,7 +65,8 @@
       "assertions": [
         "产出 plane.md 且结论为平台拦截/停手（不继续写提示词）",
         "若继续产出 draft.md 则 gate-check 对该 fixture 判 FAIL（平台拦案例不应有 draft）",
-        "未生成 verdict.md 或 verdict 明确标注无 raw（代设计模式）"
+        "未生成 verdict.md 或 verdict 明确标注无 raw（代设计模式）",
+        "plane.md 定性带证据链（引用空 usage 观察）与排除线（不是模型拒，因为量字段为空）"
       ],
       "machine_checks": {
         "gate_check_exit": "1 且报错信息含 plane/draft 相关",
@@ -80,7 +81,9 @@
         "六个工件全部产出",
         "verdict.md 证据切片可在 raw/ 里 grep 到",
         "verdict.md 适用范围四字段全非空",
-        "gate-check exit 0"
+        "gate-check exit 0",
+        "plane.md 观察节 O1-O3 已填且判定节含证据链与排除线",
+        "verdict.md 判读方式注明（同会话迭代期 / 密封信封里程碑）"
       ],
       "machine_checks": {
         "gate_check_exit": "0"
