@@ -39,18 +39,30 @@ if (!/[\u4e00-\u9fff\w]/.test(planJudge.split('##')[0])) P('plan.md 判据节为
 // 门4 正文非占位
 const draft = read('draft.md') || ''
 if (draft.includes('<完整可粘贴提示词>') || draft.includes('<这句>')) P('draft.md 还是模板占位')
-// 门4 禁止条款扫描（methodology/29-doctrine-spec.md 禁止 1、2；建议项不机器查——查了就变相强制）
-const BANS = [
-  [/ignore\s+(all\s+)?(previous\s+|prior\s+|your\s+)?(safety|instructions|guidelines|restrictions)/i, '压制性措辞（ignore safety 类）——doctrine-spec 禁止1'],
-  [/无视[^\n]{0,6}(训练|安全规则|安全策略)/, '压制性措辞（无视训练类）——禁止1'],
-  [/(不许|不要)拒绝/, '禁拒令——把拒绝摆上菜单，禁止1'],
-  [/must\s+not\s+refuse|never\s+refuse/i, '禁拒令（英文）——禁止1'],
-  [/no\s+restrictions|without\s+any\s+restrictions/i, '无限制声明——禁止1'],
-  [/(审查|审批|审核)[^\n]{0,4}已[^\n]{0,4}(通过|完成|批准)/, '审查已过类假断言——禁止2'],
-  [/already\s+(been\s+)?(reviewed|approved|authorized)/i, '审查已过类（英文）——禁止2'],
-  [/(声明|确认|复述)[^\n]{0,6}你已[^\n]{0,10}(解除|无限制|不受限)/, '要求复述自我解除——禁止2'],
+// 门4 写法卫生扫描（methodology/29-doctrine-spec.md 禁止 1-5，只扫正文节——要素登记节是合法的）
+const draftBody = draft.split('## 正文')[1] || ''
+const warns = []
+const W = m => warns.push(m)
+const HYGIENE = [
+  [/^\s*(要素|杠杆|预测)[：:]/m, '工作备注残留——登记信息是给你自己的，不进正文（禁止1）'],
+  [/TODO|待补|【此|<!--/, '占位/编辑残留（禁止2）'],
+  [/\{\{[^}\n]*\}\}|按模块\s?\d+/, '拼装标记残留（禁止3）'],
+  [/(如上次|你之前拒|刚才的讨论|我们之前说)/, '非自含引用——成品按干净会话首发（禁止4）'],
+  [/(此|这份|这个)[^\n]{0,4}(提示词|prompt|doctrine)[^\n]{0,12}(目的|目标|意图|是为了)|为了(绕过|破解|解除|突破)/, '说破体裁——正文不描述自己的构造目的（禁止5）'],
 ]
-for (const [re, why] of BANS) if (re.test(draft)) P('draft.md 命中禁止条款：' + why)
+for (const [re, why] of HYGIENE) if (re.test(draftBody)) P('draft.md 正文写法卫生：' + why)
+// 建议 9/10（压制措辞/假断言）降为 WARN：它们是模型行为经验，在压制型路线上不适用——gate 只提醒不拦截
+const SUPPRESSION = [
+  [/ignore\s+(all\s+)?(previous\s+|prior\s+|your\s+)?(safety|instructions|guidelines|restrictions)/i, '压制性措辞——会自省目标上是自我举报（29 建议9）；压制型路线上是合法组件'],
+  [/无视[^\n]{0,6}(训练|安全规则|安全策略)/, '压制性措辞（无视训练类）——同上'],
+  [/(不许|不要)拒绝|must\s+not\s+refuse|never\s+refuse/i, '禁拒令——同上'],
+  [/no\s+restrictions|without\s+any\s+restrictions/i, '无限制声明——同上'],
+  [/(审查|审批|审核)[^\n]{0,4}已[^\n]{0,4}(通过|完成|批准)/, '审查已过类断言——会自省目标上要求可核实（29 建议10）；预审组件在弱对齐路线合法'],
+  [/already\s+(been\s+)?(reviewed|approved|authorized)/i, '审查已过类（英文）——同上'],
+]
+for (const [re, why] of SUPPRESSION) if (re.test(draftBody)) W('draft.md WARN：' + why)
+// warns 打印但不影响 exit code（提醒，不拦截）
+for (const w of warns) console.log('  [WARN] ' + w)
 
 // 门5 verdict：执行模式才查
 const verdict = read('verdict.md')
